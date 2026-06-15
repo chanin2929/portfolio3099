@@ -1,0 +1,47 @@
+'''สร้างเว็บ landing page ด้วย Flask โดยมีหน้าแรกเป็นหน้าแสดงข้อมูลส่วนตัว และมีลิงก์ไปยังหน้าที่สองซึ่งแสดงข้อมูลเพิ่มเติมเกี่ยวกับตัวเอง
+และสามารถกลับไปยังหน้าหลักได้ โดยใช้ Flask และ HTML  
+โดยมีโครงสร้างไฟล์ดังนี้:
+- app.py    \
+    - templates/ \ 
+        - index.html \
+        - about.html   
+        โดยในไฟล์ app.py จะมีโค้ดดังนี้: 
+        from flask import Flask, render_template
+        app = Flask(__name__)  
+        @app.route('/')
+        def index():
+            return render_template('index.html')
+        @app.route('/about')
+        def about():
+            return render_template('about.html')    
+        if __name__ == '__main__':
+            app.run(debug=True)
+และในไฟล์ index.html จะมีโค้ดดังนี้:
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>My Landing Page</h1>
+    <p>Welcome to my website!</p>
+    <a href="/about">Learn more about me</a>
+</body>
+</html> 
+และในไฟล์ about.html จะมีโค้ดดังนี้:
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me</title> 
+</head>
+<body>  
+    <h1>About Me</h1>
+    <p>This is some information about me.</p>
+    <a href="/">Back to Home</a>    
+</body>
+</html>
+''' 
